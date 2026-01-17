@@ -1,50 +1,149 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+## Sync Impact Report
+**Version change**: N/A (initial) → 1.0.0
+**Modified principles**: N/A (initial creation)
+**Added sections**:
+  - Core Principles (I-V)
+  - Technical Standards
+  - Development Workflow
+  - Governance
+**Removed sections**: N/A
+**Templates requiring updates**:
+  - .specify/templates/plan-template.md ✅ (aligned with vertical slice approach)
+  - .specify/templates/spec-template.md ✅ (aligned with user story independence)
+  - .specify/templates/tasks-template.md ✅ (aligned with vertical slice phases)
+**Follow-up TODOs**: None
+-->
+
+# GrowthForms Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. British English
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+All code, documentation, comments, and user-facing text MUST use British English spelling and conventions.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+**Requirements**:
+- Use British spellings: colour, behaviour, centre, organisation, catalogue, licence (noun)
+- Use British date format: DD/MM/YYYY or written as "17th January 2026"
+- Use British terminology where applicable: postcode (not zip code), mobile (not cell phone)
+- All UI labels, error messages, and user prompts MUST follow British conventions
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+**Rationale**: GrowthPath Consulting operates in the UK. Consistent British English ensures professional presentation to UK-based clients.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### II. No Em-Dashes
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+Em-dashes (—) MUST NOT be used anywhere in the codebase or documentation.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+**Requirements**:
+- Use commas, colons, semicolons, or parentheses instead of em-dashes
+- Use en-dashes (–) for ranges only (e.g., "pages 10–15")
+- Use hyphens (-) for compound words and hyphenation
+- This applies to: code comments, documentation, UI text, commit messages, PR descriptions
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+**Rationale**: Em-dashes create inconsistent formatting across different platforms and editors. Alternative punctuation improves readability and cross-platform consistency.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### III. Vertical Slice Development
+
+Features MUST be implemented as complete vertical slices, delivering end-to-end functionality incrementally.
+
+**Requirements**:
+- Each user story represents a complete vertical slice from UI to data persistence
+- Stories MUST be independently testable and deployable
+- No horizontal layer implementation (e.g., "build all models first, then all services")
+- Each slice delivers demonstrable user value
+- Priority order: P1 stories complete before P2, P2 before P3
+
+**Rationale**: Vertical slices enable faster feedback, reduce integration risk, and ensure each increment delivers working functionality that can be demonstrated to stakeholders.
+
+### IV. Simplicity First
+
+Implementations MUST favour the simplest solution that meets requirements.
+
+**Requirements**:
+- No premature abstraction or over-engineering
+- localStorage is acceptable for Phase 1 (database integration is Phase 2)
+- Use existing libraries (ShadCN/UI, React) rather than custom solutions
+- YAGNI (You Aren't Gonna Need It) principle applies to all features
+- Complexity MUST be justified in writing before implementation
+
+**Rationale**: The project replaces a £300/year subscription. Excessive complexity defeats the purpose of building in-house.
+
+### V. Type Safety and Build Integrity
+
+All code MUST pass TypeScript compilation and build successfully.
+
+**Requirements**:
+- No TypeScript errors in the codebase
+- All builds MUST complete without warnings treated as errors
+- Type definitions MUST be explicit (avoid `any` except where truly necessary)
+- Run `npm run build` before committing changes
+
+**Rationale**: TypeScript provides compile-time safety. A failing build blocks all progress and wastes team time.
+
+## Technical Standards
+
+**Technology Stack** (as defined in PRD):
+
+| Technology | Purpose |
+|------------|---------|
+| React 18+ | UI framework |
+| Vite | Build tool and dev server |
+| TypeScript | Type safety |
+| ShadCN/UI | Component library |
+| localStorage | Data persistence (Phase 1) |
+
+**Accessibility Requirements**:
+- Keyboard navigation MUST be supported
+- Screen reader compatibility MUST be maintained
+- Use semantic HTML elements
+- Follow ShadCN/UI accessibility patterns
+
+**Responsive Design**:
+- Desktop-first approach
+- Layouts MUST remain functional on tablet viewports
+- Mobile optimisation is out of scope for Phase 1
+
+## Development Workflow
+
+**Branch Strategy**:
+- Feature branches named: `[story-number]-feature-description`
+- Keep branches focused on single user stories (vertical slices)
+
+**Commit Standards**:
+- Commit after each completed task or logical group
+- Use present tense, imperative mood: "Add form validation" not "Added form validation"
+- Reference user story in commit message when applicable
+
+**Code Review**:
+- All changes reviewed against constitution principles
+- British English verified in all text content
+- No em-dashes permitted
+- Vertical slice completeness confirmed
+
+**Testing Approach**:
+- Manual testing acceptable for Phase 1
+- Each user story MUST be independently verifiable
+- Build MUST pass before merge
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution supersedes all other development practices for the GrowthForms project.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Amendment Process**:
+1. Proposed changes documented with rationale
+2. Impact on existing code assessed
+3. Version number updated according to semantic versioning
+4. Migration plan created if breaking changes required
+
+**Compliance**:
+- All pull requests MUST verify compliance with principles
+- Constitution violations block merge
+- Exceptions require documented justification and team approval
+
+**Version Policy**:
+- MAJOR: Removal or redefinition of core principles
+- MINOR: New principles or significant guidance additions
+- PATCH: Clarifications, wording improvements, non-breaking refinements
+
+**Version**: 1.0.0 | **Ratified**: 2026-01-17 | **Last Amended**: 2026-01-17
